@@ -1,134 +1,148 @@
-﻿#region task 1 
-//int? a = 5;
-//if (a == null)
-//{
-//    Console.WriteLine("a is null");
-//}
-//else
-//{
-//    Console.WriteLine($"The value of a is {a.Value}");
-//}
-#endregion
+﻿namespace LabDay7
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            #region task A.1
+            //string filePath = "data.txt";
 
-#region task 2 
-//int ? number  = null;
-//if ( number is null)
-//{
-//    Console.WriteLine("number is 0");
-//}
-//else
-//{
-//    Console.WriteLine($"The value of number is {number.Value}");
-//}
-#endregion
+            //Console.WriteLine("Adinizi daxil edin : ");
+            //string name = Console.ReadLine();
+            //File.WriteAllText(filePath, name);
+            #endregion
+            #region task A.2
+            //string readName = File.ReadAllText(filePath);
+            //Console.WriteLine($"Fayldan oxunan ad: {readName}");
+            #endregion
 
-#region task 3
-//int? score = null;
-//int finalScore = 5;
-//if (score is null)
-//{
-//    throw new InvalidOperationException("Score cannot be null");
-//}
-//else
-//{
-//    Console.WriteLine($"The final score is {finalScore}");
-//}
-#endregion
+            #region task B
+            //string filePath = "data.txt";
 
-#region task 4 
+            //1 
+            //string[] lines = new string[3];
 
-//try
-//{
-//    int number = int.Parse(Console.ReadLine());
-//}
-//catch
-//{
-//    Console.WriteLine("Invalid number");
+            //for (int i = 0; i < 3; i++)
+            //{
+            //    Console.Write($"{i + 1}-ci setiri daxil edin: ");
+            //    lines[i] = Console.ReadLine();
+            //}
 
+            // 2
+            //File.WriteAllLines(filePath, lines);
 
-//}
-#endregion
+            // 3
+            //string[] readLines = File.ReadAllLines(filePath);
 
+            //Console.WriteLine($"Faylda {readLines.Length} setir var.");
+            #endregion
 
-#region task 5 
-//CheckAge();
-//static void CheckAge()
-//{
-//    int age = int.Parse(Console.ReadLine());
+            #region task C 
+            //string filePath = "data.txt";
+            ////1 
+            //string[] lines = File.ReadAllLines(filePath);
 
-//    if (age >= 18)
-//    {
-//        Console.WriteLine("Access granted ");
+            //int salamCount = 0;
+            //Console.WriteLine("Boyuk herifli sozler : ");
 
-//    }
-//    else
-//    {
-//        throw new UnauthorizedAccessException("Access denied ");
+            //foreach (string line in lines)
+            //{
+            //    Console.WriteLine(line.ToUpper());
 
-//    }
+            //   //2
+            //    string lowerLine = line.ToLower();
+            //    int index = 0;
 
-//}
+            //    while ((index = lowerLine.IndexOf("salam", index)) != -1)
+            //    {
+            //        salamCount++;
+            //        index += "salam".Length;
+            //    }
+            //}
 
+            //Console.WriteLine($"\n\"salam\" sözü {salamCount} defe keçir.");
 
+            #endregion
 
+            #region task D
+            //string basePath = @"C:\Users\ibrahimesh\source\repos\LabDay7\LabDay7\bin\Debug\net8.0\Game Info";
 
-#endregion
+           
+            //if (!Directory.Exists(basePath))
+            //    Directory.CreateDirectory(basePath);
 
-
-#region task 6 
-//try
-//{
-
-//}
-//catch
-//{
-
-//}
-//finally
-//{
-//    Console.WriteLine("Program ended");
-//}
-#endregion
+            //string recordFile = Path.Combine(basePath, "record.txt");
+            //string bestScoreFile = Path.Combine(basePath, "best_score.txt");
 
 
-#region task 7
-//int? salary = 455;
-//if (salary == null)
-//{
-//    throw new ArgumentNullException();
-//}
-//else if (salary < 500)
-//{
-//    throw new Exception();
-//}
-//else
-//{
-//    Console.WriteLine("Salary accepted ");
-//}
+            //if (!File.Exists(recordFile))
+            //    File.Create(recordFile).Close();
 
-#endregion
+            //Console.Write("Adınızı daxil edin: ");
+            //string playerName = Console.ReadLine();
 
+            //Random rnd = new Random();
+            //int secretNumber = rnd.Next(1, 101);
+            //int attempts = 0;
+            //int guess = 0;
 
-#region task 8
-//GetLength();
-//static void GetLength()
-//{
-//    string? text = Console.ReadLine();
+            //Console.WriteLine("1–100 arası reqemi tapmaga calıs!");
 
-//    if (string.IsNullOrWhiteSpace(text))
-//    {
-//        Console.WriteLine("No text was provided.");
-//        throw new ArgumentNullException(nameof(text), "Input text cannot be null or whitespace  .");
-       
-//    }
-//    else
-//    {
-//        Console.WriteLine($"The length of the input text is: {text.Length}");
-//    }
-//}
+            //while (guess != secretNumber)
+            //{
+            //    Console.Write("Texmin et: ");
 
+            //    if (!int.TryParse(Console.ReadLine(), out guess))
+            //    {
+            //        Console.WriteLine("Xeta! Reqem daxil et.");
+            //        continue;
+            //    }
 
-#endregion
+            //    attempts++;
 
+            //    if (guess < secretNumber)
+            //        Console.WriteLine("Daha boyukdur ");
+            //    else if (guess > secretNumber)
+            //        Console.WriteLine("Daha kicikdir ");
+            //}
 
+            //Console.WriteLine($"Tebrikler! {attempts} cehde tapdın ");
 
+            //string dateTime = DateTime.Now.ToString("dd.MM.yyyy HH:mm:ss");
+            //string recordLine = $"{playerName} | {attempts} | {dateTime}";
+
+           
+            //File.AppendAllText(recordFile, recordLine + Environment.NewLine);
+
+           
+            //bool isBest = true;
+
+            //if (File.Exists(bestScoreFile))
+            //{
+            //    string bestData = File.ReadAllText(bestScoreFile);
+
+            //    if (!string.IsNullOrWhiteSpace(bestData))
+            //    {
+            //        string[] parts = bestData.Split('|');
+            //        int bestAttempts = int.Parse(parts[1].Trim());
+
+            //        if (attempts >= bestAttempts)
+            //            isBest = false;
+            //    }
+            //}
+
+            
+            //if (isBest)
+            //{
+            //    File.WriteAllText(bestScoreFile, recordLine);
+            //    Console.WriteLine(" Yeni en yaxsı netice!");
+            //}
+            //else
+            //{
+            //    Console.WriteLine("En iyi netice yenilendi.");
+            //}
+
+            #endregion
+        }
+    }
+}
